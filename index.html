@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#123b35"><link rel="manifest" href="manifest.json">
+<title>حسابداری مبین</title>
+<style>
+:root{--green:#123b35;--mint:#e7f2ee;--gold:#d5a84f;--bg:#f4f6f5;--ink:#172522;--muted:#66736f;--red:#b64242}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif}
+header{background:var(--green);color:white;padding:18px 16px 22px;border-radius:0 0 22px 22px}
+header .top{display:flex;justify-content:space-between;align-items:center}h1{font-size:22px;margin:0}header small{color:#d8e8e2}
+main{padding:14px;max-width:900px;margin:auto}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:-4px}
+.card,.panel{background:white;border-radius:16px;padding:14px;box-shadow:0 3px 14px #183a3010;margin-bottom:12px}
+.stat b{display:block;font-size:19px;margin-top:8px}.stat span,.muted{color:var(--muted);font-size:12px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+button,.btn{border:0;border-radius:12px;background:var(--green);color:white;padding:12px 10px;font:inherit;cursor:pointer}
+nav button{background:white;color:var(--green);border:1px solid #e0e9e5;font-size:13px}
+button.secondary{background:var(--mint);color:var(--green)}button.danger{background:#faeaea;color:var(--red)}
+h2{font-size:17px;margin:8px 0 14px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+input,select{width:100%;padding:11px;border:1px solid #d7e1dc;border-radius:10px;font:inherit;background:#fff;margin:5px 0 10px}
+label{font-size:12px;color:var(--muted)}.field{flex:1;min-width:130px}
+table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:right;padding:9px 5px;border-bottom:1px solid #edf0ee}th{color:var(--muted)}
+.item{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #edf0ee}
+.hidden{display:none!important}.pill{font-size:11px;background:var(--mint);color:var(--green);padding:5px 8px;border-radius:20px}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}.actions button{font-size:12px}
+.total{font-size:20px;font-weight:bold;color:var(--green)}.notice{background:#fff8e7;border:1px solid #f1dfb5;border-radius:12px;padding:11px;font-size:12px;line-height:1.8}
+footer{text-align:center;color:#8a9691;font-size:11px;padding:20px}
+@media(min-width:650px){.stats{grid-template-columns:repeat(4,1fr)}nav{grid-template-columns:repeat(6,1fr)}}
+</style></head>
+<body>
+<header><div class="top"><div><h1>حسابداری مبین</h1><small>مدیریت فروش، انبار و حساب‌ها</small></div><span class="pill">نسخه آزمایشی ۱.۰</span></div></header>
+<main>
+<section id="dashboard">
+<div class="stats">
+<div class="card stat"><span>تعداد کالاها</span><b id="sProducts">۰</b></div>
+<div class="card stat"><span>مشتریان</span><b id="sCustomers">۰</b></div>
+<div class="card stat"><span>فروش ثبت‌شده</span><b id="sSales">۰ تومان</b></div>
+<div class="card stat"><span>ارزش موجودی تقریبی</span><b id="sStock">۰ تومان</b></div>
+</div>
+<nav>
+<button onclick="show('products')">📦 کالا و انبار</button><button onclick="show('customers')">👥 مشتریان</button><button onclick="show('invoice')">🧾 فاکتور فروش</button>
+<button onclick="show('purchases')">🛒 خرید کالا</button><button onclick="show('accounts')">💳 دریافت و پرداخت</button><button onclick="show('reports')">📊 گزارش‌ها</button>
+<button onclick="show('users')">🧑‍💼 کاربران</button><button onclick="show('backup')">💾 پشتیبان‌گیری</button><button onclick="show('settings')">⚙️ تنظیمات</button>
+</nav>
+<div class="notice">اطلاعات این نسخه روی همین گوشی ذخیره می‌شود. برای اشتراک‌گذاری زنده اطلاعات بین چند گوشی، باید سرور مرکزی و ورود امن کاربران راه‌اندازی شود؛ این قابلیت در مرحله بعدی متصل می‌شود.</div>
+</section>
+<section id="products" class="panel hidden"><h2>تعریف کالا و موجودی انبار</h2>
+<div class="row"><div class="field"><label>نام کالا</label><input id="pName" placeholder="مثلاً روغن ۱.۵ لیتری"></div><div class="field"><label>کد یا بارکد</label><input id="pCode" placeholder="اختیاری"></div></div>
+<div class="row"><div class="field"><label>موجودی اولیه</label><input id="pQty" type="number" min="0" value="0"></div><div class="field"><label>قیمت خرید (تومان)</label><input id="pBuy" type="number" min="0" value="0"></div></div>
+<div class="row"><div class="field"><label>قیمت عمده</label><input id="pWholesale" type="number" min="0" value="0"></div><div class="field"><label>قیمت همکار</label><input id="pPartner" type="number" min="0" value="0"></div><div class="field"><label>قیمت جزئی</label><input id="pRetail" type="number" min="0" value="0"></div></div>
+<button onclick="addProduct()">ثبت کالا</button><div id="productList"></div></section>
+<section id="customers" class="panel hidden"><h2>مشتریان</h2><div class="row"><div class="field"><label>نام مشتری</label><input id="cName" placeholder="نام یا فروشگاه"></div><div class="field"><label>شماره تماس</label><input id="cPhone" inputmode="tel"></div></div><button onclick="addCustomer()">ثبت مشتری</button><div id="customerList"></div></section>
+<section id="invoice" class="panel hidden"><h2>فاکتور فروش</h2><label>مشتری</label><select id="iCustomer"></select><div class="row"><div class="field"><label>کالا</label><select id="iProduct"></select></div><div class="field"><label>نوع قیمت</label><select id="iPrice"><option value="wholesale">عمده</option><option value="partner">همکار</option><option value="retail">جزئی</option></select></div><div class="field"><label>تعداد</label><input id="iQty" type="number" min="1" value="1"></div></div><button onclick="addInvoiceLine()">افزودن به فاکتور</button><div id="invoiceLines"></div><p>جمع فاکتور: <span class="total" id="invoiceTotal">۰ تومان</span></p><button onclick="saveInvoice()">ثبت نهایی فاکتور</button></section>
+<section id="purchases" class="panel hidden"><h2>ثبت خرید و افزایش موجودی</h2><label>کالا</label><select id="buyProduct"></select><div class="row"><div class="field"><label>تعداد خرید</label><input id="buyQty" type="number" min="1" value="1"></div><div class="field"><label>قیمت خرید واحد (تومان)</label><input id="buyPrice" type="number" min="0" value="0"></div></div><button onclick="savePurchase()">ثبت خرید</button></section>
+<section id="accounts" class="panel hidden"><h2>دریافت و پرداخت</h2><div class="row"><div class="field"><label>نوع عملیات</label><select id="aType"><option value="in">دریافت از مشتری</option><option value="out">پرداخت</option></select></div><div class="field"><label>مبلغ (تومان)</label><input id="aAmount" type="number" min="1"></div></div><label>شرح</label><input id="aDesc" placeholder="مثلاً تسویه بخشی از بدهی"><button onclick="saveAccount()">ثبت عملیات</button><div id="accountList"></div></section>
+<section id="reports" class="panel hidden"><h2>گزارش مدیریتی</h2><div id="reportBody"></div><button class="secondary" onclick="exportCSV()">خروجی CSV</button></section>
+<section id="users" class="panel hidden"><h2>مدیریت کاربران (نمایشی)</h2><div class="notice">در نسخه فعلی نقش‌ها به‌صورت نمونه تعریف شده‌اند. فعال‌سازی چندکاربره واقعی، سطح دسترسی و ورود امن پس از راه‌اندازی سرور انجام می‌شود.</div><div class="item"><span>مدیر</span><span class="pill">دسترسی کامل</span></div><div class="item"><span>فروشنده</span><span class="pill">فروش و مشتریان</span></div><div class="item"><span>ویزیتور</span><span class="pill">ثبت سفارش</span></div></section>
+<section id="backup" class="panel hidden"><h2>پشتیبان‌گیری و بازیابی</h2><p class="muted">یک فایل از اطلاعات فعلی تهیه کنید و در جای امن نگه دارید.</p><button onclick="backup()">دریافت فایل پشتیبان</button><label>بازیابی فایل پشتیبان</label><input type="file" id="restoreFile" accept=".json"><button class="secondary" onclick="restore()">بازیابی اطلاعات</button></section>
+<section id="settings" class="panel hidden"><h2>تنظیمات</h2><div class="item"><span>واحد پول</span><b>تومان</b></div><div class="item"><span>زبان</span><b>فارسی</b></div><div class="item"><span>تاریخ</span><b>شمسی دستگاه</b></div><button class="danger" onclick="if(confirm('تمام اطلاعات این گوشی پاک شود؟')){localStorage.removeItem(KEY);location.reload()}">پاک‌کردن همه اطلاعات</button></section>
+<footer>حسابداری مبین — نسخه اولیه قابل توسعه</footer>
+</main>
+<script>
+const KEY='mobin_accounting_v1';
+let db=JSON.parse(localStorage.getItem(KEY)||'{"products":[],"customers":[],"invoices":[],"accounts":[],"purchases":[]}');
+let lines=[];
+const fa=n=>Number(n||0).toLocaleString('fa-IR');
+const money=n=>fa(n)+' تومان';
+const save=()=>{localStorage.setItem(KEY,JSON.stringify(db));refresh()};
+function show(id){document.querySelectorAll('main>section').forEach(x=>x.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');if(id==='invoice')fillInvoice();if(id==='reports')reports()}
+function addProduct(){let name=pName.value.trim();if(!name)return alert('نام کالا را وارد کنید');db.products.push({id:Date.now(),name,code:pCode.value,qty:+pQty.value,buy:+pBuy.value,wholesale:+pWholesale.value,partner:+pPartner.value,retail:+pRetail.value});['pName','pCode'].forEach(x=>document.getElementById(x).value='');save()}
+function addCustomer(){let name=cName.value.trim();if(!name)return alert('نام مشتری را وارد کنید');db.customers.push({id:Date.now(),name,phone:cPhone.value});cName.value=cPhone.value='';save()}
+function addInvoiceLine(){let p=db.products.find(x=>x.id==iProduct.value);if(!p)return alert('ابتدا کالا تعریف کنید');let qty=+iQty.value;if(qty<1||qty>p.qty)return alert('موجودی کافی نیست');let price=p[iPrice.value];if(!price)return alert('قیمت انتخاب‌شده برای کالا ثبت نشده است');lines.push({id:p.id,name:p.name,qty,price,total:qty*price});renderLines()}
+function renderLines(){invoiceLines.innerHTML=lines.map((l,i)=>`<div class="item"><span>${l.name} × ${fa(l.qty)}</span><b>${money(l.total)}</b><button class="danger" onclick="lines.splice(${i},1);renderLines()">حذف</button></div>`).join('');invoiceTotal.textContent=money(lines.reduce((s,l)=>s+l.total,0))}
+function saveInvoice(){if(!lines.length)return alert('اقلام فاکتور خالی است');let customer=db.customers.find(x=>x.id==iCustomer.value);if(!customer)return alert('ابتدا مشتری ثبت کنید');for(let l of lines){let p=db.products.find(x=>x.id===l.id);if(p.qty<l.qty)return alert('موجودی کافی نیست: '+p.name)}for(let l of lines)db.products.find(x=>x.id===l.id).qty-=l.qty;db.invoices.push({id:Date.now(),customer:customer.name,date:new Date().toISOString(),lines:[...lines],total:lines.reduce((s,l)=>s+l.total,0)});lines=[];renderLines();save();alert('فاکتور ثبت شد')}
+function savePurchase(){let p=db.products.find(x=>x.id==buyProduct.value);if(!p)return alert('کالا انتخاب نشده');let q=+buyQty.value,price=+buyPrice.value;if(q<1)return alert('تعداد نامعتبر است');p.qty+=q;p.buy=price;db.purchases.push({date:new Date().toISOString(),name:p.name,qty:q,price,total:q*price});save();alert('خرید ثبت شد')}
+function saveAccount(){let amount=+aAmount.value;if(amount<=0)return alert('مبلغ را وارد کنید');db.accounts.push({type:aType.value,amount,desc:aDesc.value,date:new Date().toISOString()});aAmount.value=aDesc.value='';save()}
+function fillInvoice(){let opts=a=>a.map(x=>`<option value="${x.id}">${x.name}</option>`).join('');iCustomer.innerHTML=opts(db.customers);iProduct.innerHTML=opts(db.products);buyProduct.innerHTML=opts(db.products);renderLines()}
+function refresh(){sProducts.textContent=fa(db.products.length);sCustomers.textContent=fa(db.customers.length);sSales.textContent=money(db.invoices.reduce((s,x)=>s+x.total,0));sStock.textContent=money(db.products.reduce((s,p)=>s+p.qty*p.buy,0));
+productList.innerHTML=db.products.map(p=>`<div class="item"><div><b>${p.name}</b><div class="muted">کد: ${p.code||'—'} | خرید: ${money(p.buy)}</div><div class="muted">عمده ${money(p.wholesale)} | همکار ${money(p.partner)} | جزئی ${money(p.retail)}</div></div><div><b>${fa(p.qty)}</b><div class="muted">موجودی</div></div></div>`).join('')||'<p class="muted">هنوز کالایی ثبت نشده است.</p>';
+customerList.innerHTML=db.customers.map(c=>`<div class="item"><b>${c.name}</b><span>${c.phone||''}</span></div>`).join('')||'<p class="muted">هنوز مشتری ثبت نشده است.</p>';
+accountList.innerHTML=db.accounts.slice().reverse().map(a=>`<div class="item"><span>${a.type==='in'?'دریافت':'پرداخت'} — ${a.desc||'بدون شرح'}</span><b>${money(a.amount)}</b></div>`).join('')}
+function reports(){let sales=db.invoices.reduce((s,x)=>s+x.total,0),cost=db.invoices.reduce((s,x)=>s+x.lines.reduce((a,l)=>a+l.qty*(db.products.find(p=>p.id===l.id)?.buy||0),0),0);reportBody.innerHTML=`<div class="item"><span>مجموع فروش</span><b>${money(sales)}</b></div><div class="item"><span>بهای خرید کالای فروخته‌شده (تقریبی)</span><b>${money(cost)}</b></div><div class="item"><span>سود ناخالص تخمینی</span><b>${money(sales-cost)}</b></div><div class="item"><span>تعداد فاکتورهای فروش</span><b>${fa(db.invoices.length)}</b></div><div class="item"><span>تعداد خریدهای ثبت‌شده</span><b>${fa(db.purchases.length)}</b></div>`}
+function backup(){let a=document.createElement('a'),blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});a.href=URL.createObjectURL(blob);a.download='mobin-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function restore(){let f=restoreFile.files[0];if(!f)return alert('فایل را انتخاب کنید');let r=new FileReader();r.onload=()=>{try{db=JSON.parse(r.result);save();alert('بازیابی انجام شد')}catch(e){alert('فایل پشتیبان معتبر نیست')}};r.readAsText(f)}
+function exportCSV(){let rows=[['کالا','کد','موجودی','قیمت خرید','عمده','همکار','جزئی'],...db.products.map(p=>[p.name,p.code,p.qty,p.buy,p.wholesale,p.partner,p.retail])];let csv='\ufeff'+rows.map(r=>r.join(',')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='mobin-products.csv';a.click()}
+refresh();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>
